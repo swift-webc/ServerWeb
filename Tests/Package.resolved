@@ -25,7 +25,7 @@
       "location" : "https://github.com/swift-webc/Constructors.git",
       "state" : {
         "branch" : "master",
-        "revision" : "21d988cca16acacbf8f1b50b92abd4efc045acd0"
+        "revision" : "3ee10d86675deced088e7e0a6d044dc4b6dcbedb"
       }
     },
     {
@@ -43,7 +43,7 @@
       "location" : "https://github.com/swift-dsl/CSS.git",
       "state" : {
         "branch" : "master",
-        "revision" : "75cda8f36782dc30f8aa50d66827bcc2966d86e1"
+        "revision" : "86b4d1f2ba74592f4c074ab7bcea156efb395075"
       }
     },
     {
@@ -52,7 +52,7 @@
       "location" : "https://github.com/swift-lco/Difference.git",
       "state" : {
         "branch" : "master",
-        "revision" : "e1bfbba9d1fbb182083b6a1871d7e3883f3ed091"
+        "revision" : "3dafc3991befeff8fd842df00b210a9911bc84aa"
       }
     },
     {
@@ -61,7 +61,7 @@
       "location" : "https://github.com/swift-dsl/DSL.git",
       "state" : {
         "branch" : "master",
-        "revision" : "a6620d4e06b267e6c51d0668e6d20a3cf5b9f4d4"
+        "revision" : "4d5aee923560685b5650527181182f8d079683b9"
       }
     },
     {
@@ -124,7 +124,7 @@
       "location" : "https://github.com/swift-webc/HTTP.git",
       "state" : {
         "branch" : "master",
-        "revision" : "030849cefacfe5a392e8e044c7eb5dd07012e95f"
+        "revision" : "b07a8876d53e5bd2b8d2c26b5890a70fe8adccaa"
       }
     },
     {
@@ -151,7 +151,7 @@
       "location" : "https://github.com/swift-dsl/JS.git",
       "state" : {
         "branch" : "master",
-        "revision" : "14adab7e293cfbefaff63a67228d749393fc5624"
+        "revision" : "cb95fed42b14bbf959d449c8a85611740fb759b3"
       }
     },
     {
@@ -196,7 +196,7 @@
       "location" : "https://github.com/swift-langs/Parsers.git",
       "state" : {
         "branch" : "master",
-        "revision" : "a0625b6b54741ca123728a28691a7049a8eaba38"
+        "revision" : "df5c6423fddabf4f9b1e38d9915953376b389b52"
       }
     },
     {
@@ -277,7 +277,7 @@
       "location" : "https://github.com/swift-webc/Server.git",
       "state" : {
         "branch" : "master",
-        "revision" : "a4afc262a14922141e94d9b8c0834394aecfcd6e"
+        "revision" : "2e7ed8d2a2b7d656792161f43717f0d51c39b5f5"
       }
     },
     {

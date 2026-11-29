@@ -9,6 +9,7 @@ struct ServerWebTestMain {
             ServerWebSiteTestSuite.testSuite,
             ServerWebServeTestSuite.testSuite,
             ServerWebLiveTestSuite.testSuite,
+            ServerWebHostTestSuite.testSuite,
         ] {
             let reporter = PlainTextTestReporter()
             let result = await TestRunner.run(suite, sink: reporter)
