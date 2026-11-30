@@ -176,6 +176,26 @@ enum ServerWebSiteTestSuite {
             }
 
             Test(
+                "file pages answer without their .html"
+            ) {
+                let site = WebSite(
+                    artifacts: [
+                        StaticTextArtifact(output: StandardPath(rawPath: "index.html"), contents: "<p>home</p>"),
+                        StaticTextArtifact(output: StandardPath(rawPath: "contact.html"), contents: "<p>contact</p>"),
+                        StaticTextArtifact(output: StandardPath(rawPath: "offer/reactivity.html"), contents: "<p>reactivity</p>"),
+                        StaticTextArtifact(output: StandardPath(rawPath: "notes.html"), contents: "<p>notes page</p>"),
+                        StaticTextArtifact(output: StandardPath(rawPath: "notes"), contents: "plain notes"),
+                    ]
+                )
+                let served = Dictionary(site.servedPaths.map { ($0.path, $0.asset.contents) }, uniquingKeysWith: { first, _ in first })
+
+                try Expect.equal(served["/contact"], "<p>contact</p>", "serverweb.file-page.bare")
+                try Expect.equal(served["/offer/reactivity"], "<p>reactivity</p>", "serverweb.file-page.nested")
+                try Expect.equal(served["/notes"], "plain notes", "serverweb.file-page.own-path-wins")
+                try Expect.true(served["/index"] == nil, "serverweb.file-page.no-index-alias")
+            }
+
+            Test(
                 "directory load keeps text and binary files byte-exact"
             ) {
                 let root = FileManager.default.temporaryDirectory

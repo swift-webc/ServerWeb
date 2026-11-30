@@ -20,9 +20,11 @@ public extension WebSite {
 
     /// Every request path the site answers, mapped to the asset it serves.
     ///
-    /// Besides each asset's own path, `/` serves the index asset and every
-    /// `<dir>/index.html` is also served at `<dir>/` and `<dir>`, because the
-    /// router matches paths exactly.
+    /// Besides each asset's own path, `/` serves the index asset, every
+    /// `<dir>/index.html` is also served at `<dir>/` and `<dir>`, and every
+    /// other `<page>.html` at `<page>` (what nginx's `try_files $uri
+    /// $uri.html` gave static sites), because the router matches paths
+    /// exactly. An asset's own path always wins.
     var servedPaths: [(path: String, asset: WebAsset)] {
         var served: [(path: String, asset: WebAsset)] = []
         var seen: Set<String> = []
@@ -53,6 +55,13 @@ public extension WebSite {
 
             add(directory, asset)
             add(String(directory.dropLast()), asset)
+        }
+
+        let html = ".html"
+        for asset in assets where asset.path.hasSuffix(html)
+            && (asset.path as NSString).lastPathComponent != Self.directoryIndexName
+        {
+            add(String(asset.path.dropLast(html.count)), asset)
         }
 
         return served
