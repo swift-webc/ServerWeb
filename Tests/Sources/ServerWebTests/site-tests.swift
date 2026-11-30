@@ -156,43 +156,61 @@ enum ServerWebSiteTestSuite {
                 )
 
                 try Expect.equal(
-                    site.servedPaths.map(\.path),
-                    [
-                        "/index.html",
-                        "/about/index.html",
-                        "/assets/site.css",
-                        "/",
-                        "/about/",
-                        "/about",
-                    ],
+                    site.served.map(\.path),
+                    ["/", "/about/", "/assets/site.css"],
                     "serverweb.constructors.served-paths"
                 )
 
                 try Expect.equal(
-                    site.servedPaths.first { $0.path == "/about/" }?.asset.contents,
+                    site.served.first { $0.path == "/about/" }?.asset.contents,
                     "<p>about</p>",
                     "serverweb.constructors.directory-index"
+                )
+
+                try Expect.equal(
+                    Dictionary(site.redirects.map { ($0.path, $0.target) }, uniquingKeysWith: { first, _ in first }),
+                    ["/index.html": "/", "/about/index.html": "/about/", "/about": "/about/"],
+                    "serverweb.constructors.directory-redirects"
                 )
             }
 
             Test(
-                "file pages answer without their .html"
+                "a page answers at one URL; its other spellings redirect there"
             ) {
                 let site = WebSite(
                     artifacts: [
                         StaticTextArtifact(output: StandardPath(rawPath: "index.html"), contents: "<p>home</p>"),
                         StaticTextArtifact(output: StandardPath(rawPath: "contact.html"), contents: "<p>contact</p>"),
+                        StaticTextArtifact(output: StandardPath(rawPath: "offer/index.html"), contents: "<p>offer</p>"),
                         StaticTextArtifact(output: StandardPath(rawPath: "offer/reactivity.html"), contents: "<p>reactivity</p>"),
                         StaticTextArtifact(output: StandardPath(rawPath: "notes.html"), contents: "<p>notes page</p>"),
                         StaticTextArtifact(output: StandardPath(rawPath: "notes"), contents: "plain notes"),
                     ]
                 )
-                let served = Dictionary(site.servedPaths.map { ($0.path, $0.asset.contents) }, uniquingKeysWith: { first, _ in first })
+                let table = site.resolutions
 
-                try Expect.equal(served["/contact"], "<p>contact</p>", "serverweb.file-page.bare")
-                try Expect.equal(served["/offer/reactivity"], "<p>reactivity</p>", "serverweb.file-page.nested")
-                try Expect.equal(served["/notes"], "plain notes", "serverweb.file-page.own-path-wins")
-                try Expect.true(served["/index"] == nil, "serverweb.file-page.no-index-alias")
+                func target(_ path: String) -> String? {
+                    if case .redirect(let target) = table[path] { return target }
+                    return nil
+                }
+                func contents(_ path: String) -> String? {
+                    if case .asset(let asset) = table[path] { return asset.contents }
+                    return nil
+                }
+
+                try Expect.equal(contents("/contact.html"), "<p>contact</p>", "serverweb.one-url.file-page")
+                try Expect.equal(contents("/offer/"), "<p>offer</p>", "serverweb.one-url.directory-page")
+                try Expect.equal(target("/contact"), "/contact.html", "serverweb.one-url.bare-file")
+                try Expect.equal(target("/offer/reactivity"), "/offer/reactivity.html", "serverweb.one-url.nested-file")
+                try Expect.equal(target("/offer"), "/offer/", "serverweb.one-url.directory-slash")
+                try Expect.equal(target("/offer/index.html"), "/offer/", "serverweb.one-url.directory-index")
+                try Expect.equal(target("/index.html"), "/", "serverweb.one-url.root-index")
+                try Expect.equal(contents("/notes"), "plain notes", "serverweb.one-url.own-path-wins")
+                try Expect.true(table["/index"] == nil, "serverweb.one-url.no-index-alias")
+
+                let redirect = WebSite.redirectResponse(to: "/contact.html", query: "utm_source=mail")
+                try Expect.equal(redirect.status.code, 301, "serverweb.one-url.status")
+                try Expect.equal(redirect.headers["Location"], "/contact.html?utm_source=mail", "serverweb.one-url.query-kept")
             }
 
             Test(

@@ -43,7 +43,10 @@ enum ServerWebHostTestSuite {
 
                 try Expect.equal(await get(router, "example.com", "/").body, "<p>example</p>", "host.site.root")
                 try Expect.equal(await get(router, "www.example.com", "/guide/").body, "<p>example guide</p>", "host.site.alias-dir")
-                try Expect.equal(await get(router, "docs.example.org", "/guide").body, "<p>docs guide</p>", "host.site.other")
+                try Expect.equal(await get(router, "docs.example.org", "/guide/").body, "<p>docs guide</p>", "host.site.other")
+                let bare = await get(router, "docs.example.org", "/guide")
+                try Expect.equal(bare.status, .movedPermanently, "host.site.bare-redirects")
+                try Expect.equal(bare.headers["Location"], "/guide/", "host.site.bare-location")
                 try Expect.equal(await get(router, "docs.example.org", "/missing/").status, .notFound, "host.site.missing")
                 try Expect.equal(await get(router, "unknown.test", "/").status, .notFound, "host.site.unknown-host")
 

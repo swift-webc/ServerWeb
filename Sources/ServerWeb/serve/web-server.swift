@@ -120,8 +120,16 @@ public struct WebServer: Sendable {
         liveReload: Bool
     ) -> HTTPResponse? {
         guard request.method == .get || request.method == .head,
-              let asset = store.asset(forRequestPath: request.path.raw) else {
+              let resolution = store.resolution(forRequestPath: request.path.raw) else {
             return nil
+        }
+
+        let asset: WebAsset
+        switch resolution {
+        case .redirect(let target):
+            return WebSite.redirectResponse(to: target, query: request.query?.raw)
+        case .asset(let resolved):
+            asset = resolved
         }
 
         var response = asset.response

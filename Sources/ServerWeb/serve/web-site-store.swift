@@ -10,7 +10,7 @@ public final class WebSiteStore: @unchecked Sendable {
 
     private let lock = NSLock()
     private var current: WebSite
-    private var table: [String: WebAsset]
+    private var table: [String: WebSite.Resolution]
     private var currentGeneration = 0
 
     public init(
@@ -47,18 +47,16 @@ public final class WebSiteStore: @unchecked Sendable {
         }
     }
 
-    public func asset(
+    /// The asset or redirect for a request path.
+    public func resolution(
         forRequestPath path: String
-    ) -> WebAsset? {
+    ) -> WebSite.Resolution? {
         lock.withLock { table[path] }
     }
 
     private static func table(
         for site: WebSite
-    ) -> [String: WebAsset] {
-        Dictionary(
-            site.servedPaths.map { ($0.path, $0.asset) },
-            uniquingKeysWith: { first, _ in first }
-        )
+    ) -> [String: WebSite.Resolution] {
+        site.resolutions
     }
 }

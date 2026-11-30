@@ -23,7 +23,7 @@ enum DemoCheck {
             failures.append("/: site has no index asset \(site.index)")
         }
 
-        for (path, expected) in site.servedPaths {
+        for (path, expected) in site.served {
             let (data, response) = try await fetch(path, base: base, session: session)
             let contentType = response.value(forHTTPHeaderField: "Content-Type")
             let injected = liveReload && WebContentType.isHTML(expected.contentType)
