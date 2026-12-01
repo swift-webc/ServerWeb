@@ -10,14 +10,19 @@ import Server
 ///     host(try .exact("example.com")) {
 ///         try site(example.tree(in: environment))
 ///     }
+///
+/// `cache` defaults to `.noStore`; pass `.public(...)` to send cacheable
+/// `Cache-Control`, `ETag` and `304`s.
 public func site(
-    _ tree: ArtifactTree
+    _ tree: ArtifactTree,
+    cache: WebCachePolicy = .noStore
 ) throws -> [Route] {
-    try site(WebSite(tree: tree))
+    try site(WebSite(tree: tree), cache: cache)
 }
 
 public func site(
-    _ website: WebSite
+    _ website: WebSite,
+    cache: WebCachePolicy = .noStore
 ) -> [Route] {
-    website.routes.map { $0.allow(.head) }
+    website.routes(cache: cache).map { $0.allow(.head) }
 }

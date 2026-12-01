@@ -15,6 +15,67 @@ public extension WebAsset {
     }
 }
 
+/// An asset as served under a cache policy: its `Cache-Control` and `ETag`
+/// worked out once, when the site's routes are built, not per request.
+public struct WebServedAsset: Sendable {
+    public let asset: WebAsset
+    public let cacheControl: String
+
+    /// `nil` under a policy that doesn't validate (`.noStore`).
+    public let entityTag: WebEntityTag?
+
+    public init(
+        _ asset: WebAsset,
+        cache: WebCachePolicy
+    ) {
+        self.asset = asset
+        self.cacheControl = cache.cacheControl(for: asset)
+        self.entityTag = cache.validates ? asset.entityTag : nil
+    }
+
+    /// `200` with the bytes, or `304` when the request's `If-None-Match`
+    /// names the asset's `ETag`. HEAD gets the same headers (the router
+    /// drops the body).
+    public func response(
+        to request: HTTPRequest
+    ) -> HTTPResponse {
+        guard let entityTag else {
+            return HTTPResponse(
+                status: .ok,
+                headers: [
+                    "Content-Type": asset.contentType,
+                    "Cache-Control": cacheControl,
+                ],
+                bodyData: asset.data
+            )
+        }
+
+        let ifNoneMatch = request.headerValues("If-None-Match")
+        if !ifNoneMatch.isEmpty,
+           entityTag.matches(ifNoneMatch: ifNoneMatch.joined(separator: ",")) {
+            // Content-Length, if sent on a 304, must be the 200's (RFC 9110 §8.6)
+            return HTTPResponse(
+                status: .notModified,
+                headers: [
+                    "ETag": entityTag.value,
+                    "Cache-Control": cacheControl,
+                    "Content-Length": "\(asset.data.count)",
+                ]
+            )
+        }
+
+        return HTTPResponse(
+            status: .ok,
+            headers: [
+                "Content-Type": asset.contentType,
+                "Cache-Control": cacheControl,
+                "ETag": entityTag.value,
+            ],
+            bodyData: asset.data
+        )
+    }
+}
+
 public extension WebSite {
     static let directoryIndexName = "index.html"
 
@@ -107,14 +168,15 @@ public extension WebSite {
     /// A 301 to `target`, keeping the request's query string.
     static func redirectResponse(
         to target: String,
-        query: String?
+        query: String?,
+        cache: WebCachePolicy = .noStore
     ) -> HTTPResponse {
         let location = query.map { $0.isEmpty ? target : target + "?" + $0 } ?? target
         return HTTPResponse(
             status: .movedPermanently,
             headers: [
                 "Location": location,
-                "Cache-Control": "no-store",
+                "Cache-Control": cache.redirectCacheControl,
             ]
         )
     }
@@ -123,13 +185,19 @@ public extension WebSite {
     /// regular `Router`: the assets at their one URL, and a 301 for every
     /// other spelling. `WebServer` serves through `WebSiteStore` instead, so
     /// the site can be replaced while running.
-    var routes: [Route] {
+    ///
+    /// `cache` sets `Cache-Control`, and under `.public` each asset's `ETag`
+    /// (hashed here, once) and the `304` for a matching `If-None-Match`.
+    func routes(
+        cache: WebCachePolicy = .noStore
+    ) -> [Route] {
         served.map { path, asset in
-            Route(
+            let servedAsset = WebServedAsset(asset, cache: cache)
+            return Route(
                 method: .get,
                 path: path
-            ) { _, _ in
-                asset.response
+            ) { request, _ in
+                servedAsset.response(to: request)
             }
         }
         + redirects.map { path, target in
@@ -137,7 +205,7 @@ public extension WebSite {
                 method: .get,
                 path: path
             ) { request, _ in
-                Self.redirectResponse(to: target, query: request.query?.raw)
+                Self.redirectResponse(to: target, query: request.query?.raw, cache: cache)
             }
         }
     }
