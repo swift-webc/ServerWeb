@@ -7,7 +7,7 @@
       "location" : "https://github.com/swift-lco/Arguments.git",
       "state" : {
         "branch" : "master",
-        "revision" : "c9f38a0396d54a9c98c7fa4fb6b10cba4197170f"
+        "revision" : "68b5d160da9786438294de7773b401a669aa62b8"
       }
     },
     {
@@ -25,7 +25,7 @@
       "location" : "https://github.com/swift-webc/Constructors.git",
       "state" : {
         "branch" : "master",
-        "revision" : "3ee10d86675deced088e7e0a6d044dc4b6dcbedb"
+        "revision" : "4c2fe2b0c9abe9fd37f36f20492ece5ec360929d"
       }
     },
     {
@@ -34,7 +34,7 @@
       "location" : "https://github.com/swift-lco/Cryptography.git",
       "state" : {
         "branch" : "master",
-        "revision" : "c500dc8dfb272c39f1c71b912e4cf6c9c959f6b9"
+        "revision" : "e0138600fda5cdeb524e315a891e838694ad454b"
       }
     },
     {
@@ -43,7 +43,7 @@
       "location" : "https://github.com/swift-dsl/CSS.git",
       "state" : {
         "branch" : "master",
-        "revision" : "86b4d1f2ba74592f4c074ab7bcea156efb395075"
+        "revision" : "8de48900c4b4b3b3edd38483f2883897962762e9"
       }
     },
     {
@@ -61,7 +61,7 @@
       "location" : "https://github.com/swift-dsl/DSL.git",
       "state" : {
         "branch" : "master",
-        "revision" : "4d5aee923560685b5650527181182f8d079683b9"
+        "revision" : "fa0e7c0d4f3967b4837cb0e55ec7d732c723d637"
       }
     },
     {
@@ -115,7 +115,7 @@
       "location" : "https://github.com/swift-dsl/HTML.git",
       "state" : {
         "branch" : "master",
-        "revision" : "b61e3bfbf68f17370ce556eba8b01b20477c1a85"
+        "revision" : "acf95225c93a34f12e546c165c5a905314978d45"
       }
     },
     {
@@ -124,7 +124,7 @@
       "location" : "https://github.com/swift-webc/HTTP.git",
       "state" : {
         "branch" : "master",
-        "revision" : "b07a8876d53e5bd2b8d2c26b5890a70fe8adccaa"
+        "revision" : "edea5ef3c89f6c8244dadb17d8a4d5ba1f75fff0"
       }
     },
     {
@@ -142,7 +142,7 @@
       "location" : "https://github.com/swift-lco/IO.git",
       "state" : {
         "branch" : "master",
-        "revision" : "41066378fe9f6a2593e02b6230f2f0c73b98f6a4"
+        "revision" : "f4f50c9f097e0600a903ef0364c9d598a413edeb"
       }
     },
     {
@@ -160,7 +160,7 @@
       "location" : "https://github.com/swift-langs/Lexing.git",
       "state" : {
         "branch" : "master",
-        "revision" : "142a5a82cf7590a56046e35dc08b2bba7e57b14b"
+        "revision" : "511965d70f2dbfd2d08eb1eb4460d90705be65c3"
       }
     },
     {
@@ -169,7 +169,7 @@
       "location" : "https://github.com/swift-lco/Loggers.git",
       "state" : {
         "branch" : "master",
-        "revision" : "cf76bc8efe94138dc158a1d941c003b57811a0f1"
+        "revision" : "8b736d86f974efb57c53a83c1fe1cf3112b4a4eb"
       }
     },
     {
@@ -187,7 +187,7 @@
       "location" : "https://github.com/swift-lco/Milieu.git",
       "state" : {
         "branch" : "master",
-        "revision" : "577ab1caa1513151b6b1d2dcff5fa857533890cd"
+        "revision" : "cc082c07487f78e31f973cd7991510e0d02e2f53"
       }
     },
     {
@@ -196,7 +196,7 @@
       "location" : "https://github.com/swift-langs/Parsers.git",
       "state" : {
         "branch" : "master",
-        "revision" : "df5c6423fddabf4f9b1e38d9915953376b389b52"
+        "revision" : "4937683f53f506f0c60d392ec5ed8e3710545d74"
       }
     },
     {
@@ -205,7 +205,7 @@
       "location" : "https://github.com/swift-langs/Parsing.git",
       "state" : {
         "branch" : "master",
-        "revision" : "309f9cddd8379816e0440891b9fdcfcd30d5f2d4"
+        "revision" : "77ae9c495da7e86e424f17fb1a293533a056ab20"
       }
     },
     {
@@ -223,7 +223,7 @@
       "location" : "https://github.com/swift-lco/Path.git",
       "state" : {
         "branch" : "master",
-        "revision" : "b598acf7b0156c546307d3819b4318ecaf2d3168"
+        "revision" : "3c49636d793ade3fe980d52340c1c98fa84f9650"
       }
     },
     {
@@ -241,16 +241,7 @@
       "location" : "https://github.com/swift-lco/Primitives.git",
       "state" : {
         "branch" : "master",
-        "revision" : "05431e58c105831a155d4a3759309ff1e1e30a88"
-      }
-    },
-    {
-      "identity" : "protocolcomponents",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/swift-webc/ProtocolComponents.git",
-      "state" : {
-        "branch" : "master",
-        "revision" : "e7a14cb15fccdf57e362f569e5683c639f78ab47"
+        "revision" : "fd742bc75a0d535f9f0de3c320a7df47f1153af5"
       }
     },
     {
@@ -259,7 +250,7 @@
       "location" : "https://github.com/swift-lco/Readers.git",
       "state" : {
         "branch" : "master",
-        "revision" : "47030d9a4c38299e040ed8024908e2cf4aa96663"
+        "revision" : "152a3cdee560309a1d389a11e91e42fc340728a4"
       }
     },
     {
@@ -277,7 +268,16 @@
       "location" : "https://github.com/swift-webc/Server.git",
       "state" : {
         "branch" : "master",
-        "revision" : "2e7ed8d2a2b7d656792161f43717f0d51c39b5f5"
+        "revision" : "6e1aa63e6ef15d7aa70625c48e7cf4b76b9e73b7"
+      }
+    },
+    {
+      "identity" : "structureddata",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swift-webc/StructuredData.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "6699de4abd3af54e141996789db6cb086717f891"
       }
     },
     {
@@ -287,6 +287,15 @@
       "state" : {
         "branch" : "master",
         "revision" : "d1be9960bcc6e09d39a6ce9a128683c684c30122"
+      }
+    },
+    {
+      "identity" : "uri",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swift-lco/URI.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "a413eefcae70a58c0d620ee483e96fcad53b82c4"
       }
     },
     {
@@ -313,7 +322,7 @@
       "location" : "https://github.com/swift-lco/Writers.git",
       "state" : {
         "branch" : "master",
-        "revision" : "0038522270152035b184510b01bc8ae432e63ed1"
+        "revision" : "46ab466685f65efaf64998344a5bb02ed9ad7501"
       }
     }
   ],

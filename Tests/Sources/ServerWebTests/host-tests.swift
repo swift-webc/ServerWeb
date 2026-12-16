@@ -23,8 +23,8 @@ enum ServerWebHostTestSuite {
         _ host: String,
         _ path: String,
         method: HTTPMethod = .get
-    ) async -> HTTPResponse {
-        await router.route(HTTPRequest(method: method, path: path, headers: ["Host": host]))
+    ) async throws -> HTTPResponse {
+        await router.route(try HTTPRequest(method: method, target: path, headers: ["Host": host]))
     }
 
     static var testSuite: TestSuite {
@@ -41,16 +41,16 @@ enum ServerWebHostTestSuite {
                     }.routes
                 )
 
-                try Expect.equal(await get(router, "example.com", "/").body, "<p>example</p>", "host.site.root")
-                try Expect.equal(await get(router, "www.example.com", "/guide/").body, "<p>example guide</p>", "host.site.alias-dir")
-                try Expect.equal(await get(router, "docs.example.org", "/guide/").body, "<p>docs guide</p>", "host.site.other")
-                let bare = await get(router, "docs.example.org", "/guide")
+                try Expect.equal(try await get(router, "example.com", "/").body, "<p>example</p>", "host.site.root")
+                try Expect.equal(try await get(router, "www.example.com", "/guide/").body, "<p>example guide</p>", "host.site.alias-dir")
+                try Expect.equal(try await get(router, "docs.example.org", "/guide/").body, "<p>docs guide</p>", "host.site.other")
+                let bare = try await get(router, "docs.example.org", "/guide")
                 try Expect.equal(bare.status, .movedPermanently, "host.site.bare-redirects")
                 try Expect.equal(bare.headers["Location"], "/guide/", "host.site.bare-location")
-                try Expect.equal(await get(router, "docs.example.org", "/missing/").status, .notFound, "host.site.missing")
-                try Expect.equal(await get(router, "unknown.test", "/").status, .notFound, "host.site.unknown-host")
+                try Expect.equal(try await get(router, "docs.example.org", "/missing/").status, .notFound, "host.site.missing")
+                try Expect.equal(try await get(router, "unknown.test", "/").status, .notFound, "host.site.unknown-host")
 
-                let head = await get(router, "example.com", "/", method: .head)
+                let head = try await get(router, "example.com", "/", method: .head)
                 try Expect.equal(head.status, .ok, "host.site.head")
             }
         }
