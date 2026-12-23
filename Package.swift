@@ -23,6 +23,7 @@ let package = Package(
         .package(url: "https://github.com/swift-webc/Server.git", branch: "master"),
         .package(url: "https://github.com/swift-webc/Constructors.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Path.git", branch: "master"),
+        .package(url: "https://github.com/swift-lco/IO.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Loggers.git", branch: "master"),
     ],
     targets: [
@@ -33,6 +34,7 @@ let package = Package(
                 .product(name: "Server", package: "Server"),
                 .product(name: "Constructors", package: "Constructors"),
                 .product(name: "Path", package: "Path"),
+                .product(name: "IO", package: "IO"),
                 .product(name: "Loggers", package: "Loggers"),
             ]
         ),

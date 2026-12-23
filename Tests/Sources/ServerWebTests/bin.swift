@@ -11,6 +11,7 @@ struct ServerWebTestMain {
             ServerWebLiveTestSuite.testSuite,
             ServerWebHostTestSuite.testSuite,
             ServerWebCacheTestSuite.testSuite,
+            ServerWebPackTestSuite.testSuite,
         ] {
             let reporter = PlainTextTestReporter()
             let result = await TestRunner.run(suite, sink: reporter)

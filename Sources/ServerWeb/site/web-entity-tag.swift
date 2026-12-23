@@ -7,6 +7,12 @@ public struct WebEntityTag: Sendable, Hashable, CustomStringConvertible {
     /// The opaque tag without quotes.
     public let opaque: String
 
+    init(
+        opaque: String
+    ) {
+        self.opaque = opaque
+    }
+
     public init(
         data: Data
     ) {
@@ -83,9 +89,9 @@ public struct WebEntityTag: Sendable, Hashable, CustomStringConvertible {
 }
 
 public extension WebAsset {
-    /// The asset's `ETag`, hashed from its bytes on each call: compute it
-    /// once per built site, not per request.
+    /// The asset's `ETag`: a packed asset's own, otherwise hashed from its
+    /// bytes on each call, so compute it once per built site, not per request.
     var entityTag: WebEntityTag {
-        WebEntityTag(data: data)
+        packedEntityTag ?? WebEntityTag(data: data)
     }
 }

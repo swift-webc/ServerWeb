@@ -54,7 +54,8 @@ public extension WebSite {
             assets: try tree.entries.map { entry in
                 WebAsset(
                     path: entry.path.rendered(asRootPath: true),
-                    data: try tree.bytes(for: entry.key)
+                    data: try tree.bytes(for: entry.key),
+                    isContentAddressed: entry.isContentAddressed
                 )
             },
             index: index
