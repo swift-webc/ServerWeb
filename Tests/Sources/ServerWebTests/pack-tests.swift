@@ -2,7 +2,7 @@ import Foundation
 import HTTP
 import Server
 import ServerWeb
-import Testing
+import TestFlows
 
 enum ServerWebPackTestSuite {
     static func folder() -> URL {

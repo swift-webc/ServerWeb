@@ -2,7 +2,7 @@ import Foundation
 import HTTP
 import Server
 import ServerWeb
-import Testing
+import TestFlows
 
 final class RecordingBrowser: BrowserOpening, @unchecked Sendable {
     private let lock = NSLock()

@@ -27,7 +27,7 @@ let package = Package(
         .package(url: "https://github.com/swift-dsl/JS.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Primitives.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Path.git", branch: "master"),
-        .package(url: "https://github.com/swift-tooling/Testing.git", branch: "master"),
+        .package(url: "https://github.com/swift-tooling/TestFlows.git", branch: "master"),
         .package(path: ".."),
     ],
     targets: [
@@ -39,7 +39,7 @@ let package = Package(
                 .product(name: "Server", package: "Server"),
                 .product(name: "Constructors", package: "Constructors"),
                 .product(name: "Path", package: "Path"),
-                .product(name: "Testing", package: "Testing"),
+                .product(name: "TestFlows", package: "TestFlows"),
             ]
         ),
         .executableTarget(

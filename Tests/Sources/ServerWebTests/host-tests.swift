@@ -4,7 +4,7 @@ import HTTP
 import Path
 import Server
 import ServerWeb
-import Testing
+import TestFlows
 
 enum ServerWebHostTestSuite {
     static func page(
